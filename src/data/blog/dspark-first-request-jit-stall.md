@@ -16,7 +16,7 @@ draft: false
 
 GitHub 上也有人报过。[vLLM Ascend #7193](https://github.com/vllm-project/vllm-ascend/issues/7193) 说首请求 TTFT 很高，原因是第一次请求触发 Bisheng 编译，问能不能在服务就绪前把预热做完。这个 issue 3 月开的，到现在还是 open。
 
-我先在自己的环境复现。冷 Triton 缓存启动服务，连发三个请求：第一个，内容相同的第二个，换一段内容的第三个。第一个请求等到正文出来用了 90.19 秒，第二个 0.95 秒，第三个 0.74 秒。换了内容照样快，慢的不是哪段提示词，是服务起来以后的第一次执行。
+我先在自己的环境复现。冷 Triton 缓存启动服务，连发三个请求：第一个，内容相同的第二个，换一段内容的第三个。第一个请求等到正文（reasoning_content 之后）出来用了 90.19 秒，第二个 0.95 秒，第三个 0.74 秒。换了内容照样快，慢的不是哪段提示词，是服务起来以后的第一次执行。
 
 > 硬件是 Ascend 910B2 × 8，CANN 9.1、torch_npu 2.10.0.post4、triton-ascend 3.2.0。模型 DeepSeek-V4，TP8 + EP，DSpark 推测解码 `num_speculative_tokens=7`，Model Runner V2，ACL graph。vLLM `ced6857`，vLLM Ascend `39fef3f8f`。
 
