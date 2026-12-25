@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="590" viewBox="0 0 1240 590">
+  <rect width="1240" height="590" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">实验校验细节：50ms 因果金丝雀防静默降级 &amp; 同窗 A/B 交替反转防环境漂移</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="214.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">传统压测的两大失真盲区：只看客户端 HTTP 200 漏检内部错走快路径；跨时段顺序测把机器变闲当优化</text>
+  <rect x="48.0" y="110.0" width="550.0" height="138.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="323.0" y="157.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15.5" font-weight="bold" fill="#991B1B" text-anchor="middle">盲区 ①：只校验客户端返回 HTTP 200 OK</text>
+  <text x="323.0" y="176.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#0F172A" text-anchor="middle">网关传了带平台前缀的模型 ID → 分词器查不到原生词表</text>
+  <text x="323.0" y="194.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#DC2626" text-anchor="middle">分词器不报错，偷偷回退到极快的 tiktoken ÷ 1.5 估算（误差 40%）</text>
+  <text x="323.0" y="212.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">客户端收到完整 200 响应，误以为“原生词表能跑 180 RPS”！</text>
+  <rect x="622.0" y="110.0" width="574.0" height="138.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="909.0" y="157.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15.5" font-weight="bold" fill="#991B1B" text-anchor="middle">盲区 ②：先连跑 3 轮旧代码 A，再连跑 3 轮新代码 B（AAA → BBB）</text>
+  <text x="909.0" y="176.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#0F172A" text-anchor="middle">云宿主机邻居负载与内核状态存在阶段性起伏</text>
+  <text x="909.0" y="194.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#DC2626" text-anchor="middle">实测背靠背 13 轮中 Gap P99 曾自然台阶式下降 40+ ms</text>
+  <text x="909.0" y="212.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">顺序测试无法区分“代码真变快了”还是“下午宿主机刚好变闲了”</text>
+  <rect x="24.0" y="288.0" width="1192.0" height="284.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="302.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="322.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="323.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">开跑前 1 条金丝雀核对双端内部计数器精确 +1；关键单变量在同一 18 分钟窗口内 A→B 往返切换 6 轮</text>
+  <rect x="48.0" y="348.0" width="554.0" height="206.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="66.0" y="376.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.2" font-weight="bold" fill="#14532D" text-anchor="start">① 开跑前 50ms 因果金丝雀（发 1 条已知答案请求，三把锁同时通过才开压）：</text>
+  <rect x="66.0" y="394.0" width="162.0" height="96.0" rx="10.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="147.0" y="421.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">锁 1：响应体与头</text>
+  <text x="147.0" y="438.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">收满 256 帧 + [DONE]</text>
+  <text x="147.0" y="456.3" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">Token 数 == 1004</text>
+  <text x="147.0" y="472.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">(拦截 667 回退值!)</text>
+  <rect x="244.0" y="394.0" width="162.0" height="96.0" rx="10.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="325.0" y="422.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">锁 2：网关监控差值</text>
+  <text x="325.0" y="438.7" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">dependency_latency</text>
+  <text x="325.0" y="454.9" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">{dep="tokenizer"}</text>
+  <text x="325.0" y="472.2" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">after - before == +1</text>
+  <rect x="422.0" y="394.0" width="162.0" height="96.0" rx="10.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="503.0" y="422.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">锁 3：分词引擎差值</text>
+  <text x="503.0" y="438.7" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">engine_hits_total</text>
+  <text x="503.0" y="454.9" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">{engine="fast_bpe"}</text>
+  <text x="503.0" y="472.2" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">after - before == +1</text>
+  <text x="66.0" y="528.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.4" font-weight="normal" fill="#475569" text-anchor="start">跑后再过 8 项门禁（窗口对齐 / lag≤25ms / steal≤0.1C），污染轮自动判废（拦截 60 轮）</text>
+  <rect x="622.0" y="348.0" width="574.0" height="206.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="640.0" y="376.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.2" font-weight="bold" fill="#14532D" text-anchor="start">② 同窗交错反转实测（@250 RPS，12:47~13:05 连续 18 分钟 A↔B 往返 3 次）：</text>
+  <line x1="642.0" y1="466.0" x2="1174.0" y2="466.0" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="644.0" y="459.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="bold" fill="#DC2626" text-anchor="start">SLO 120ms</text>
+  <line x1="718.0" y1="408.0" x2="798.0" y2="488.0" stroke="#475569" stroke-width="2.0"/>
+  <line x1="798.0" y1="488.0" x2="878.0" y2="440.0" stroke="#475569" stroke-width="2.0"/>
+  <line x1="878.0" y1="440.0" x2="958.0" y2="486.0" stroke="#475569" stroke-width="2.0"/>
+  <line x1="958.0" y1="486.0" x2="1038.0" y2="434.0" stroke="#475569" stroke-width="2.0"/>
+  <line x1="1038.0" y1="434.0" x2="1118.0" y2="476.0" stroke="#475569" stroke-width="2.0"/>
+  <rect x="712.0" y="402.0" width="12.0" height="12.0" rx="6.0" fill="#DC2626"/>
+  <text x="718.0" y="396.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">209.9ms</text>
+  <text x="718.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">A1 全量</text>
+  <rect x="792.0" y="482.0" width="12.0" height="12.0" rx="6.0" fill="#15803D"/>
+  <text x="798.0" y="508.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">102.3ms</text>
+  <text x="798.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">B1 按需</text>
+  <rect x="872.0" y="434.0" width="12.0" height="12.0" rx="6.0" fill="#DC2626"/>
+  <text x="878.0" y="428.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">151.4ms</text>
+  <text x="878.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">A2 切回</text>
+  <rect x="952.0" y="480.0" width="12.0" height="12.0" rx="6.0" fill="#15803D"/>
+  <text x="958.0" y="506.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">103.5ms</text>
+  <text x="958.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">B2 再切</text>
+  <rect x="1032.0" y="428.0" width="12.0" height="12.0" rx="6.0" fill="#DC2626"/>
+  <text x="1038.0" y="422.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">159.7ms</text>
+  <text x="1038.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#DC2626" text-anchor="middle">A3 切回</text>
+  <rect x="1112.0" y="470.0" width="12.0" height="12.0" rx="6.0" fill="#15803D"/>
+  <text x="1118.0" y="496.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">116.6ms</text>
+  <text x="1118.0" y="540.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="bold" fill="#15803D" text-anchor="middle">B3 再切</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="636" viewBox="0 0 1240 636">
+  <rect width="1240" height="636" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="20.5" font-weight="bold" fill="#0F172A" text-anchor="start">上游靶机入向优化：parseChatBytes 原地滑指针“只数长度不拷字符串” vs 标准库反序列化</text>
+  <rect x="24.0" y="52.0" width="1192.0" height="54.0" rx="10.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="44.0" y="75.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">先看清任务与条件：网关发来 128KB 请求 JSON，但 mock-llm 不跑真大模型！业务代码只拿结果做一件事：units := body.PromptBytes / 4（算模拟 Token 数）。</text>
+  <text x="44.0" y="96.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.2" font-weight="bold" fill="#1D4ED8" text-anchor="start">也就是说：靶机只需要 ① 校验 JSON 没坏  ② 拿到 model 名和 stream=true  ③ 算出 content 解码后有几个字节（整数），根本不需要那 128KB 文本字符串本身！</text>
+  <rect x="24.0" y="120.0" width="1192.0" height="220.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="134.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="154.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="155.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">标准库 json.NewDecoder / Unmarshal：为了算一个长度数字，在堆上完整拷贝生成 128KB 字符串随即丢弃</text>
+  <rect x="46.0" y="180.0" width="210.0" height="118.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="151.0" y="227.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="bold" fill="#991B1B" text-anchor="middle">① io.ReadAll 读请求体</text>
+  <text x="151.0" y="244.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">缓冲多次翻倍扩容拷贝</text>
+  <text x="151.0" y="261.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">在堆上不断申请新切片</text>
+  <line x1="258.0" y1="239.0" x2="268.0" y2="239.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="270.0" y="180.0" width="220.0" height="118.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="380.0" y="227.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="bold" fill="#991B1B" text-anchor="middle">② 反射解析结构体字段</text>
+  <text x="380.0" y="244.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">运行时反射查 json 标签</text>
+  <text x="380.0" y="261.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">堆上分配 Messages 结构体切片</text>
+  <line x1="492.0" y1="239.0" x2="502.0" y2="239.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="504.0" y="180.0" width="248.0" height="118.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="628.0" y="227.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="bold" fill="#991B1B" text-anchor="middle">③ 最致命：分配并拷贝大 string</text>
+  <text x="628.0" y="244.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">把 128KB content 反转义拷成新 string</text>
+  <text x="628.0" y="261.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">业务只调一次 len(s) 就把整块扔掉!</text>
+  <line x1="754.0" y1="239.0" x2="764.0" y2="239.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="766.0" y="180.0" width="174.0" height="118.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="853.0" y="227.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="bold" fill="#991B1B" text-anchor="middle">④ 每次新建 model</text>
+  <text x="853.0" y="244.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">新建 string("mock-w3")</text>
+  <text x="853.0" y="261.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">重复短命小对象</text>
+  <rect x="954.0" y="174.0" width="242.0" height="134.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.0"/>
+  <text x="1075.0" y="214.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">128KB 请求单次开销</text>
+  <text x="1075.0" y="239.9" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="20" font-weight="bold" fill="#DC2626" text-anchor="middle">931.9 µs / req</text>
+  <text x="1075.0" y="261.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">堆分配 775 KiB / req</text>
+  <text x="1075.0" y="278.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="normal" fill="#475569" text-anchor="middle">高并发下疯狂制造 GC 垃圾</text>
+  <rect x="24.0" y="356.0" width="1192.0" height="260.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="370.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="390.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="391.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">parseChatBytes：复用池化 []byte，只用一个整数下标 i 从左滑到右，原地验语法 + 减法算字节数（0 B/op）</text>
+  <rect x="48.0" y="438.0" width="215.0" height="82.0" rx="8.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="155.5" y="467.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="middle">"model":"mock-w3"</text>
+  <text x="155.5" y="484.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="bold" fill="#14532D" text-anchor="middle">① internModelName</text>
+  <text x="155.5" y="500.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="middle">switch 返回常量 "mock-w3"</text>
+  <rect x="271.0" y="438.0" width="175.0" height="82.0" rx="8.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="358.5" y="467.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="middle">"stream":true</text>
+  <text x="358.5" y="484.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="bold" fill="#14532D" text-anchor="middle">② matchJSONTrue</text>
+  <text x="358.5" y="500.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="middle">比对4字节 → out.Stream=true</text>
+  <rect x="454.0" y="438.0" width="190.0" height="82.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="549.0" y="467.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="middle">"temperature":0.7</text>
+  <text x="549.0" y="484.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="bold" fill="#14532D" text-anchor="middle">③ skipJSONValue</text>
+  <text x="549.0" y="500.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="middle">无关字段：只验括号引号直接跳过</text>
+  <rect x="652.0" y="438.0" width="345.0" height="82.0" rx="8.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <text x="824.5" y="467.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="middle">"content":"你好...\n...(128KB)"</text>
+  <text x="824.5" y="484.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="bold" fill="#14532D" text-anchor="middle">④ scanJSONStringDecodedLen</text>
+  <text x="824.5" y="500.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="bold" fill="#14532D" text-anchor="middle">不拷字符串！只做 i - segStart (+转义字节数)</text>
+  <line x1="54.0" y1="426.0" x2="985.0" y2="426.0" stroke="#15803D" stroke-width="2.2" marker-end="url(#arrGrn)"/>
+  <text x="520.0" y="415.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="bold" fill="#14532D" text-anchor="middle">单根整数下标 i 从 0 滑到 len(buf)：停留在原池化 []byte 上只读扫描，全程不建任何新 string / slice</text>
+  <rect x="48.0" y="534.0" width="938.0" height="62.0" rx="8.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.4"/>
+  <text x="64.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="normal" fill="#0F172A" text-anchor="start">细节：连转义字符都不用真解码拼串！普通文字段直接加 (i - segStart)；遇到 \n 原文占 2 字节但解码后是 1 字节换行，计数器直接 +1；</text>
+  <text x="64.0" y="580.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="bold" fill="#14532D" text-anchor="start">遇到 \u4e2d（汉字“中”）原文占 6 字节、UTF-8 解码后占 3 字节，计数器直接 +3 —— 算出的 PromptBytes 与 json.Unmarshal 分毫不差！</text>
+  <rect x="1004.0" y="424.0" width="192.0" height="172.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1100.0" y="471.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">128KB 请求单次开销</text>
+  <text x="1100.0" y="498.3" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="22" font-weight="bold" fill="#14532D" text-anchor="middle">103.6 µs</text>
+  <text x="1100.0" y="520.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#15803D" text-anchor="middle">提速 9.0 倍</text>
+  <text x="1100.0" y="540.9" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="15" font-weight="bold" fill="#14532D" text-anchor="middle">堆分配 0 B/op</text>
+  <text x="1100.0" y="559.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">(775 KiB → 0)</text>
+</svg>

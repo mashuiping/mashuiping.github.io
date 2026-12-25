@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="610" viewBox="0 0 1240 610">
+  <rect width="1240" height="610" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">上游靶机 mock-llm 改造：单块连续内存零分配发帧、绝对时刻消漂移与首包对齐</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="224.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">0ms 提前抢跑发 200 OK 头 + 每帧拼 JSON 建 NewTimer + 相对 Sleep(20ms) 累加写网卡耗时</text>
+  <rect x="48.0" y="114.0" width="210.0" height="80.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="153.0" y="141.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">0 ms 收到请求</text>
+  <text x="153.0" y="160.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#DC2626" text-anchor="middle">立刻刷出 HTTP 200 头!</text>
+  <text x="153.0" y="177.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">(客户端首包计时失真)</text>
+  <line x1="262.0" y1="154.0" x2="304.0" y2="154.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="310.0" y="114.0" width="170.0" height="80.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="395.0" y="150.5" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Sleep(200ms)</text>
+  <text x="395.0" y="168.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">才发第 1 帧正文</text>
+  <line x1="484.0" y1="154.0" x2="526.0" y2="154.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="532.0" y="108.0" width="410.0" height="94.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="737.0" y="142.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">循环 255 次：每帧格式化 JSON + time.NewTimer(20ms)</text>
+  <text x="737.0" y="160.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">实际周期 = 20ms + Write/Flush耗时(Δ) → 逐帧正向累积漂移!</text>
+  <text x="737.0" y="177.6" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">第 1 帧 220.4ms → 第 2 帧 240.9ms → ... 整条流越跑越慢</text>
+  <rect x="962.0" y="108.0" width="234.0" height="146.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="1079.0" y="149.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">8,000 RPS 双节点压力</text>
+  <text x="1079.0" y="168.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">4.24 万条并发流</text>
+  <text x="1079.0" y="188.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#DC2626" text-anchor="middle">每秒 204.8 万次</text>
+  <text x="1079.0" y="206.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">NewTimer + 帧对象分配</text>
+  <text x="1079.0" y="224.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">→ GC 毛刺污染 Gap P99</text>
+  <text x="52.0" y="246.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#991B1B" text-anchor="start">此外：入向 json.NewDecoder 解析 128KB 请求单次分配 775 KiB；注入断流时框架自动补发 0\r\n\r\n 尾块导致无法模拟真实崩溃。</text>
+  <rect x="24.0" y="298.0" width="1192.0" height="290.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="312.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="332.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="333.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">单块连续内存一次性预拼装 + 锚定 origin 绝对截止时刻复用单 Timer + TTFT 到期合并发首包</text>
+  <text x="48.0" y="372.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="start">① 出向连续字节切片（来自 sync.Pool，只拼 1 份 content 帧，循环复用 255 次 0 B/op）：</text>
+  <rect x="48.0" y="386.0" width="230.0" height="66.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="163.0" y="415.4" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">slab[0 : roleEnd]</text>
+  <text x="163.0" y="432.5" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">data: {"delta":{"role":...}}</text>
+  <rect x="278.0" y="386.0" width="410.0" height="66.0" rx="10.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <text x="483.0" y="415.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">slab[roleEnd : initialEnd]（中间 255 帧反复发同一切片！）</text>
+  <text x="483.0" y="432.6" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">data: {"delta":{"content":"..."}}\n\n  →  0 B/op</text>
+  <rect x="688.0" y="386.0" width="270.0" height="66.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="823.0" y="415.4" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">slab[initialEnd : tailEnd]</text>
+  <text x="823.0" y="432.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">finish + usage + [DONE] (流末合并写)</text>
+  <rect x="48.0" y="468.0" width="900.0" height="100.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="66.0" y="494.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#14532D" text-anchor="start">② 绝对截止节拍（全程仅 1 个 time.Timer 反复 Reset，自动扣除前序 Flush 耗时，0 累积漂移）：</text>
+  <line x1="70.0" y1="534.0" x2="920.0" y2="534.0" stroke="#15803D" stroke-width="2" marker-end="url(#arrGrn)"/>
+  <rect x="82.0" y="524.0" width="8.0" height="20.0" rx="2.0" fill="#15803D"/>
+  <text x="86.0" y="518.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">origin (0ms)</text>
+  <text x="86.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">记唯一原点</text>
+  <rect x="272.0" y="524.0" width="8.0" height="20.0" rx="2.0" fill="#15803D"/>
+  <text x="276.0" y="518.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">origin + TTFT</text>
+  <text x="276.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">合并发 200头+role+首帧</text>
+  <rect x="482.0" y="524.0" width="8.0" height="20.0" rx="2.0" fill="#15803D"/>
+  <text x="486.0" y="518.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">origin+TTFT+1×20ms</text>
+  <text x="486.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">发 content 切片</text>
+  <rect x="692.0" y="524.0" width="8.0" height="20.0" rx="2.0" fill="#15803D"/>
+  <text x="696.0" y="518.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">origin+TTFT+2×20ms</text>
+  <text x="696.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">发 content 切片</text>
+  <rect x="866.0" y="524.0" width="8.0" height="20.0" rx="2.0" fill="#15803D"/>
+  <text x="870.0" y="518.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12" font-weight="bold" fill="#14532D" text-anchor="middle">origin+TTFT+255×20ms</text>
+  <text x="870.0" y="558.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">合并发流末三帧</text>
+  <rect x="966.0" y="370.0" width="230.0" height="198.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1081.0" y="423.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="middle">六类核心路径堆分配</text>
+  <text x="1081.0" y="451.6" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="23" font-weight="bold" fill="#14532D" text-anchor="middle">0 B / op</text>
+  <text x="1081.0" y="472.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">入向手写扫描器提速 9×</text>
+  <text x="1081.0" y="490.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#15803D" text-anchor="middle">Handler 吞吐 7.0~8.6×</text>
+  <text x="1081.0" y="508.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">跨三日首帧延迟&gt;20ms: 0</text>
+  <text x="1081.0" y="525.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">Hijack 拔连接模拟真断流</text>
+</svg>

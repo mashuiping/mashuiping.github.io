@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1682" height="718" viewBox="0 0 1682 718">
+  <defs>
+<filter id="cardShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="heroShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.0" flood-color="#DC2626" flood-opacity="0.08"/>
+    </filter>
+    <pattern id="offCpuHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#F1F5F9"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#CBD5E1" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="blockHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#FEF3C7"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE68A" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1682" height="718" fill="#FFFFFF"/>
+  <rect x="411.0" y="12.0" width="860.0" height="34.0" rx="8.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.10"/>
+  <line x1="435.0" y1="29.0" x2="463.8" y2="29.0" stroke="#DC2626" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="469.00,29.00 461.80,31.60 461.80,26.40" fill="#DC2626"/>
+  <text x="477.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#991B1B" text-anchor="start">TTFT 首字路径 (T1~T8*)</text>
+  <line x1="661.0" y1="29.0" x2="689.8" y2="29.0" stroke="#0284C7" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="695.00,29.00 687.80,31.60 687.80,26.40" fill="#0284C7"/>
+  <text x="703.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#075985" text-anchor="start">ITL 流式路径 (L1~L4*)</text>
+  <rect x="881.0" y="21.0" width="22.0" height="16.0" rx="3.0" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.40" stroke-dasharray="4,3"/>
+  <text x="911.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="500" fill="#475569" text-anchor="start">可选模块</text>
+  <rect x="1013.0" y="20.0" width="20.0" height="18.0" rx="4.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.50"/>
+  <text x="1041.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#B91C1C" text-anchor="start">AI 网关接入侧 (本文优化域)</text>
+  <rect x="24.0" y="68.0" width="620.0" height="470.0" rx="14.0" fill="#FFF8F8" stroke="#FCA5A5" stroke-width="1.50"/>
+  <rect x="42.0" y="54.0" width="216.0" height="26.0" rx="13.0" fill="#DC2626"/>
+  <text x="150.0" y="71.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI 网关接入侧 (优化域)</text>
+  <rect x="692.0" y="68.0" width="966.0" height="470.0" rx="14.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.50"/>
+  <rect x="712.0" y="54.0" width="224.0" height="26.0" rx="13.0" fill="#334155"/>
+  <text x="824.0" y="71.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">私有化推理集群</text>
+  <rect x="42.0" y="156.0" width="82.0" height="124.0" rx="10.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.50" filter="url(#cardShadow)"/>
+  <text x="83.0" y="223.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Client</text>
+  <line x1="124.0" y1="192.0" x2="187.9" y2="192.0" stroke="#DC2626" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="194.00,192.00 185.50,195.10 185.50,188.90" fill="#DC2626"/>
+  <rect x="138.0" y="158.0" width="42.0" height="22.0" rx="6.0" fill="#DC2626"/>
+  <text x="159.0" y="173.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">T1</text>
+  <line x1="194.0" y1="248.0" x2="130.1" y2="248.0" stroke="#0284C7" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="124.00,248.00 132.50,244.90 132.50,251.10" fill="#0284C7"/>
+  <rect x="194.0" y="156.0" width="72.0" height="124.0" rx="10.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.50" filter="url(#cardShadow)"/>
+  <text x="230.0" y="223.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">SLB</text>
+  <line x1="266.0" y1="192.0" x2="323.9" y2="192.0" stroke="#DC2626" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="330.00,192.00 321.50,195.10 321.50,188.90" fill="#DC2626"/>
+  <line x1="330.0" y1="248.0" x2="272.1" y2="248.0" stroke="#0284C7" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="266.00,248.00 274.50,244.90 274.50,251.10" fill="#0284C7"/>
+  <rect x="277.0" y="262.0" width="42.0" height="22.0" rx="6.0" fill="#0284C7"/>
+  <text x="298.0" y="277.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">L3</text>
+  <rect x="330.0" y="104.0" width="296.0" height="220.0" rx="12.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.10" filter="url(#heroShadow)"/>
+  <path d="M 330.0 142.0 L 330.0 116.0 Q 330.0 104.0 342.0 104.0 L 614.0 104.0 Q 626.0 104.0 626.0 116.0 L 626.0 142.0 Z" fill="#FEE2E2"/>
+  <line x1="330.0" y1="142.0" x2="626.0" y2="142.0" stroke="#FCA5A5" stroke-width="1.20" stroke-linecap="round"/>
+  <text x="478.0" y="128.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.8" font-weight="700" fill="#991B1B" text-anchor="middle">AI Gateway (APISIX)</text>
+  <rect x="344.0" y="154.0" width="268.0" height="72.0" rx="8.0" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.40"/>
+  <rect x="354.0" y="164.0" width="40.0" height="22.0" rx="6.0" fill="#DC2626"/>
+  <text x="374.0" y="179.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">T2</text>
+  <text x="404.0" y="179.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.0" font-weight="700" fill="#991B1B" text-anchor="start">鉴权 · 配额 · 路由</text>
+  <text x="356.0" y="209.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="500" fill="#B91C1C" text-anchor="start">JWT · Redis 扣减 · 选模改写</text>
+  <rect x="344.0" y="238.0" width="268.0" height="72.0" rx="8.0" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.40"/>
+  <rect x="354.0" y="248.0" width="40.0" height="22.0" rx="6.0" fill="#0284C7"/>
+  <text x="374.0" y="263.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">L3</text>
+  <text x="404.0" y="263.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.0" font-weight="700" fill="#075985" text-anchor="start">SSE 流式透传</text>
+  <text x="356.0" y="293.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="500" fill="#0369A1" text-anchor="start">Chunk 切帧 · 计量 · Flush</text>
+  <line x1="412.0" y1="329.2" x2="412.0" y2="408.8" stroke="#DC2626" stroke-width="2.10" stroke-linecap="round"/>
+  <polygon points="412.00,414.00 409.40,406.80 414.60,406.80" fill="#DC2626"/>
+  <polygon points="412.00,324.00 414.60,331.20 409.40,331.20" fill="#DC2626"/>
+  <rect x="358.0" y="356.0" width="42.0" height="22.0" rx="6.0" fill="#DC2626"/>
+  <text x="379.0" y="371.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">T3</text>
+  <rect x="330.0" y="414.0" width="164.0" height="96.0" rx="10.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.70" filter="url(#cardShadow)"/>
+  <text x="412.0" y="454.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B" text-anchor="middle">Tokenizer 服务</text>
+  <text x="412.0" y="481.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#B91C1C" text-anchor="middle">原生词表分词</text>
+  <line x1="546.0" y1="328.9" x2="546.0" y2="409.1" stroke="#EF4444" stroke-width="1.70" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polygon points="546.00,414.00 543.50,407.20 548.50,407.20" fill="#EF4444"/>
+  <polygon points="546.00,324.00 548.50,330.80 543.50,330.80" fill="#EF4444"/>
+  <rect x="496.0" y="356.0" width="42.0" height="22.0" rx="5.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.30"/>
+  <text x="517.0" y="371.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#B91C1C" text-anchor="middle">T4*</text>
+  <line x1="584.0" y1="328.9" x2="584.0" y2="409.1" stroke="#0284C7" stroke-width="1.70" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polygon points="584.00,414.00 581.50,407.20 586.50,407.20" fill="#0284C7"/>
+  <polygon points="584.00,324.00 586.50,330.80 581.50,330.80" fill="#0284C7"/>
+  <rect x="592.0" y="356.0" width="42.0" height="22.0" rx="5.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.30"/>
+  <text x="613.0" y="371.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#0369A1" text-anchor="middle">L4*</text>
+  <rect x="508.0" y="414.0" width="118.0" height="96.0" rx="10.0" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.50" stroke-dasharray="6,4"/>
+  <text x="567.0" y="454.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#475569" text-anchor="middle">安全围栏</text>
+  <text x="567.0" y="481.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle">可选审查</text>
+  <rect x="710.0" y="156.0" width="84.0" height="136.0" rx="10.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.50" filter="url(#cardShadow)"/>
+  <text x="752.0" y="217.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.6" font-weight="700" fill="#0F172A" text-anchor="middle">Ingress</text>
+  <text x="752.0" y="240.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="600" fill="#475569" text-anchor="middle">(Traefik)</text>
+  <line x1="626.0" y1="192.0" x2="703.9" y2="192.0" stroke="#DC2626" stroke-width="2.50" stroke-linecap="round"/>
+  <polygon points="710.00,192.00 701.50,195.10 701.50,188.90" fill="#DC2626"/>
+  <line x1="710.0" y1="260.0" x2="632.1" y2="260.0" stroke="#0284C7" stroke-width="2.50" stroke-linecap="round"/>
+  <polygon points="626.00,260.00 634.50,256.90 634.50,263.10" fill="#0284C7"/>
+  <line x1="794.0" y1="192.0" x2="829.9" y2="192.0" stroke="#DC2626" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="836.00,192.00 827.50,195.10 827.50,188.90" fill="#DC2626"/>
+  <line x1="836.0" y1="260.0" x2="800.1" y2="260.0" stroke="#0284C7" stroke-width="2.30" stroke-linecap="round"/>
+  <polygon points="794.00,260.00 802.50,256.90 802.50,263.10" fill="#0284C7"/>
+  <rect x="836.0" y="104.0" width="162.0" height="344.0" rx="12.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.70" filter="url(#cardShadow)"/>
+  <path d="M 836.0 140.0 L 836.0 116.0 Q 836.0 104.0 848.0 104.0 L 986.0 104.0 Q 998.0 104.0 998.0 116.0 L 998.0 140.0 Z" fill="#E2E8F0"/>
+  <line x1="836.0" y1="140.0" x2="998.0" y2="140.0" stroke="#CBD5E1" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="845.0" y="111.0" width="34.0" height="22.0" rx="5.0" fill="#DC2626"/>
+  <text x="862.0" y="126.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">T5</text>
+  <text x="884.0" y="126.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A" text-anchor="start">推理调度 Router</text>
+  <rect x="850.0" y="150.0" width="134.0" height="25.0" rx="6.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.30"/>
+  <text x="917.0" y="166.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF" text-anchor="middle">AIBrix (GPU)</text>
+  <rect x="850.0" y="181.0" width="134.0" height="25.0" rx="6.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.30"/>
+  <text x="917.0" y="197.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="700" fill="#9A3412" text-anchor="middle">MindIE Motor (NPU)</text>
+  <rect x="850.0" y="214.0" width="134.0" height="23.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.30"/>
+  <text x="917.0" y="229.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.4" font-weight="600" fill="#334155" text-anchor="middle">Prefix Cache 亲和路由</text>
+  <rect x="850.0" y="242.0" width="134.0" height="23.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.30"/>
+  <text x="917.0" y="257.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.4" font-weight="600" fill="#334155" text-anchor="middle">PD 两跳编排 / 配对</text>
+  <rect x="848.0" y="276.0" width="138.0" height="32.0" rx="7.0" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.30"/>
+  <text x="917.0" y="296.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#0369A1" text-anchor="middle">◀ L2 流式回传</text>
+  <rect x="848.0" y="406.0" width="138.0" height="30.0" rx="6.0" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.10" stroke-dasharray="4,3"/>
+  <text x="917.0" y="424.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="600" fill="#0369A1" text-anchor="middle">◀ 形态 B 回传</text>
+  <rect x="1056.0" y="104.0" width="588.0" height="212.0" rx="12.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.50" filter="url(#cardShadow)"/>
+  <path d="M 1056.0 132.0 L 1056.0 116.0 Q 1056.0 104.0 1068.0 104.0 L 1632.0 104.0 Q 1644.0 104.0 1644.0 116.0 L 1644.0 132.0 Z" fill="#F1F5F9"/>
+  <line x1="1056.0" y1="132.0" x2="1644.0" y2="132.0" stroke="#CBD5E1" stroke-width="1.20" stroke-linecap="round"/>
+  <text x="1070.0" y="122.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.9" font-weight="700" fill="#0F172A" text-anchor="start">形态 A：PD / EPD 分离架构（Router 两跳编排：先 P 算首字 Pin KV，再 D 异步拉 KV 续跑）</text>
+  <line x1="998.0" y1="198.0" x2="1065.1" y2="198.0" stroke="#DC2626" stroke-width="2.20" stroke-linecap="round"/>
+  <polygon points="1070.00,198.00 1063.20,200.40 1063.20,195.60" fill="#DC2626"/>
+  <text x="1026.0" y="187.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.0" font-weight="700" fill="#991B1B" text-anchor="middle">① 调 P</text>
+  <line x1="1070.0" y1="234.0" x2="1002.5" y2="234.0" stroke="#E11D48" stroke-width="1.60" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <polygon points="998.00,234.00 1004.20,231.80 1004.20,236.20" fill="#E11D48"/>
+  <text x="1026.0" y="252.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.0" font-weight="600" fill="#9F1239" text-anchor="middle">首字+KV参</text>
+  <polyline points="998.0,146.0 1416.0,146.0 1416.0,159.2" fill="none" stroke="#DC2626" stroke-width="1.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+  <polygon points="1416.00,164.00 1413.60,157.40 1418.40,157.40" fill="#DC2626"/>
+  <rect x="1144.0" y="136.0" width="198.0" height="19.0" rx="5.0" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.30"/>
+  <text x="1243.0" y="149.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.0" font-weight="700" fill="#9F1239" text-anchor="middle">② Router 携 KV 参数调 D 实例</text>
+  <rect x="1070.0" y="164.0" width="216.0" height="102.0" rx="9.0" fill="#FFF8F8" stroke="#FCA5A5" stroke-width="1.40"/>
+  <text x="1080.0" y="180.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="start">Prefill 实例（完成后 Pin KV）</text>
+  <rect x="1078.0" y="188.0" width="88.0" height="68.0" rx="7.0" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.30" stroke-dasharray="4,2"/>
+  <rect x="1102.0" y="193.0" width="40.0" height="17.0" rx="4.0" fill="#DC2626"/>
+  <text x="1122.0" y="205.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T6</text>
+  <text x="1122.0" y="227.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.3" font-weight="700" fill="#991B1B" text-anchor="middle">P 等待队列</text>
+  <text x="1122.0" y="244.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.3" font-weight="500" fill="#B91C1C" text-anchor="middle">前端·waiting</text>
+  <line x1="1166.0" y1="222.0" x2="1180.5" y2="222.0" stroke="#DC2626" stroke-width="1.90" stroke-linecap="round"/>
+  <polygon points="1185.00,222.00 1178.80,224.20 1178.80,219.80" fill="#DC2626"/>
+  <rect x="1185.0" y="188.0" width="93.0" height="68.0" rx="7.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.60"/>
+  <rect x="1211.0" y="193.0" width="40.0" height="17.0" rx="4.0" fill="#DC2626"/>
+  <text x="1231.0" y="205.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T7</text>
+  <text x="1231.0" y="227.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="700" fill="#991B1B" text-anchor="middle">Prefill</text>
+  <text x="1231.0" y="244.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.1" font-weight="600" fill="#B91C1C" text-anchor="middle">分块前向+首字采样</text>
+  <text x="1324.0" y="199.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="middle">RDMA KV</text>
+  <line x1="1286.0" y1="214.0" x2="1357.1" y2="214.0" stroke="#DC2626" stroke-width="2.10" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <polygon points="1362.00,214.00 1355.20,216.40 1355.20,211.60" fill="#DC2626"/>
+  <text x="1324.0" y="235.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.1" font-weight="600" fill="#B91C1C" text-anchor="middle">D 拉取 / P 推送</text>
+  <rect x="1362.0" y="164.0" width="230.0" height="102.0" rx="9.0" fill="#F4FAFF" stroke="#7DD3FC" stroke-width="1.40"/>
+  <text x="1490.0" y="180.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#075985" text-anchor="start">Decode 实例</text>
+  <rect x="1370.0" y="188.0" width="100.0" height="68.0" rx="7.0" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.30" stroke-dasharray="4,2"/>
+  <rect x="1398.0" y="193.0" width="44.0" height="17.0" rx="4.0" fill="#E11D48"/>
+  <text x="1420.0" y="205.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">T8*</text>
+  <text x="1420.0" y="226.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.9" font-weight="700" fill="#9F1239" text-anchor="middle">D 等待与拉取</text>
+  <text x="1420.0" y="244.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.1" font-weight="500" fill="#BE123C" text-anchor="middle">分块·拉KV·等合批</text>
+  <line x1="1470.0" y1="222.0" x2="1484.5" y2="222.0" stroke="#0284C7" stroke-width="1.90" stroke-linecap="round"/>
+  <polygon points="1489.00,222.00 1482.80,224.20 1482.80,219.80" fill="#0284C7"/>
+  <rect x="1489.0" y="188.0" width="94.0" height="68.0" rx="7.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.60"/>
+  <text x="1536.0" y="218.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="700" fill="#075985" text-anchor="middle">Decode</text>
+  <text x="1536.0" y="236.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="9.3" font-weight="600" fill="#0369A1" text-anchor="middle">1-tok首步+循环</text>
+  <text x="1536.0" y="250.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="8.6" font-weight="500" fill="#0369A1" text-anchor="middle">(满载触发抢占)</text>
+  <polyline points="1583.0,204.0 1603.0,204.0 1603.0,232.0 1587.6,232.0" fill="none" stroke="#0284C7" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="1583.00,232.00 1589.40,229.70 1589.40,234.30" fill="#0284C7"/>
+  <rect x="1606.0" y="207.0" width="32.0" height="20.0" rx="5.0" fill="#0284C7"/>
+  <text x="1622.0" y="221.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">L1</text>
+  <polyline points="1536.0,266.0 1536.0,294.0 1004.1,294.0" fill="none" stroke="#0284C7" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="998.00,294.00 1006.50,290.90 1006.50,297.10" fill="#0284C7"/>
+  <rect x="1176.0" y="283.0" width="42.0" height="22.0" rx="6.0" fill="#0284C7"/>
+  <text x="1197.0" y="298.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">L2</text>
+  <rect x="1224.0" y="283.0" width="134.0" height="22.0" rx="6.0" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.30"/>
+  <text x="1291.0" y="298.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="700" fill="#075985" text-anchor="middle">SSE 流式逐帧回传</text>
+  <rect x="1056.0" y="324.0" width="448.0" height="124.0" rx="12.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.50" filter="url(#cardShadow)"/>
+  <path d="M 1056.0 350.0 L 1056.0 336.0 Q 1056.0 324.0 1068.0 324.0 L 1492.0 324.0 Q 1504.0 324.0 1504.0 336.0 L 1504.0 350.0 Z" fill="#F5F3FF"/>
+  <line x1="1056.0" y1="350.0" x2="1504.0" y2="350.0" stroke="#DDD6FE" stroke-width="1.20" stroke-linecap="round"/>
+  <text x="1070.0" y="341.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.6" font-weight="700" fill="#5B21B6" text-anchor="start">形态 B：单实例混部架构（vLLM V1 Chunked Prefill + Decode 同 step 混跑）</text>
+  <line x1="998.0" y1="396.0" x2="1065.9" y2="396.0" stroke="#7C3AED" stroke-width="2.00" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polygon points="1072.00,396.00 1063.50,399.10 1063.50,392.90" fill="#7C3AED"/>
+  <rect x="1072.0" y="356.0" width="376.0" height="68.0" rx="8.0" fill="#FAF8FF" stroke="#C4B5FD" stroke-width="1.20"/>
+  <rect x="1098.0" y="362.0" width="40.0" height="17.0" rx="4.0" fill="#7C3AED"/>
+  <text x="1118.0" y="374.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">T6'</text>
+  <rect x="1080.0" y="384.0" width="86.0" height="32.0" rx="6.0" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.30" stroke-dasharray="4,2"/>
+  <text x="1123.0" y="404.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.1" font-weight="700" fill="#5B21B6" text-anchor="middle">waiting 队列</text>
+  <line x1="1166.0" y1="400.0" x2="1183.4" y2="400.0" stroke="#7C3AED" stroke-width="1.90" stroke-linecap="round"/>
+  <polygon points="1188.00,400.00 1181.60,402.30 1181.60,397.70" fill="#7C3AED"/>
+  <rect x="1268.0" y="362.0" width="84.0" height="17.0" rx="4.0" fill="#7C3AED"/>
+  <text x="1310.0" y="374.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">T7' / L1'</text>
+  <rect x="1188.0" y="384.0" width="246.0" height="32.0" rx="6.0" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.50"/>
+  <text x="1311.0" y="404.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6" text-anchor="middle">Chunked Prefill + Decode 同批混跑</text>
+  <polyline points="1434.0,390.0 1454.0,390.0 1454.0,410.0 1438.5,410.0" fill="none" stroke="#7C3AED" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="1434.00,410.00 1440.20,407.75 1440.20,412.25" fill="#7C3AED"/>
+  <text x="1478.0" y="404.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6" text-anchor="middle">L1'</text>
+  <polyline points="1311.0,424.0 1311.0,436.0 1003.0,436.0" fill="none" stroke="#0284C7" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polygon points="998.00,436.00 1005.00,433.50 1005.00,438.50" fill="#0284C7"/>
+  <rect x="712.0" y="462.0" width="930.0" height="60.0" rx="10.0" fill="#ECFDF5" stroke="#10B981" stroke-width="1.70" filter="url(#cardShadow)"/>
+  <text x="730.0" y="497.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.0" font-weight="700" fill="#065F46" text-anchor="start">多级 KV Cache</text>
+  <rect x="878.0" y="472.0" width="214.0" height="40.0" rx="7.0" fill="#FFFFFF" stroke="#10B981" stroke-width="1.40"/>
+  <text x="985.0" y="496.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="700" fill="#065F46" text-anchor="middle">一级：显存 (HBM)</text>
+  <line x1="1098.9" y1="492.0" x2="1125.1" y2="492.0" stroke="#059669" stroke-width="1.90" stroke-linecap="round"/>
+  <polygon points="1130.00,492.00 1123.20,494.50 1123.20,489.50" fill="#059669"/>
+  <polygon points="1094.00,492.00 1100.80,489.50 1100.80,494.50" fill="#059669"/>
+  <rect x="1132.0" y="472.0" width="222.0" height="40.0" rx="7.0" fill="#FFFFFF" stroke="#10B981" stroke-width="1.40"/>
+  <text x="1243.0" y="496.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="700" fill="#065F46" text-anchor="middle">二级：主机内存 (DRAM)</text>
+  <line x1="1360.9" y1="492.0" x2="1387.1" y2="492.0" stroke="#059669" stroke-width="1.90" stroke-linecap="round"/>
+  <polygon points="1392.00,492.00 1385.20,494.50 1385.20,489.50" fill="#059669"/>
+  <polygon points="1356.00,492.00 1362.80,489.50 1362.80,494.50" fill="#059669"/>
+  <rect x="1394.0" y="472.0" width="232.0" height="40.0" rx="7.0" fill="#FFFFFF" stroke="#10B981" stroke-width="1.40"/>
+  <text x="1510.0" y="496.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="700" fill="#065F46" text-anchor="middle">三级：分布式池 (Mooncake)</text>
+  <line x1="1330.0" y1="450.3" x2="1330.0" y2="457.7" stroke="#059669" stroke-width="1.80" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <polygon points="1330.00,462.00 1327.75,456.00 1332.25,456.00" fill="#059669"/>
+  <polygon points="1330.00,446.00 1332.25,452.00 1327.75,452.00" fill="#059669"/>
+  <line x1="1572.0" y1="321.0" x2="1572.0" y2="457.0" stroke="#059669" stroke-width="2.00" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polygon points="1572.00,462.00 1569.50,455.00 1574.50,455.00" fill="#059669"/>
+  <polygon points="1572.00,316.00 1574.50,323.00 1569.50,323.00" fill="#059669"/>
+  <rect x="1518.0" y="376.0" width="108.0" height="24.0" rx="6.0" fill="#ECFDF5" stroke="#10B981" stroke-width="1.30"/>
+  <text x="1572.0" y="391.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="middle">KV 换入 / 换出</text>
+  <rect x="24.0" y="556.0" width="1634.0" height="148.0" rx="12.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.50"/>
+  <rect x="44.0" y="572.0" width="72.0" height="34.0" rx="7.0" fill="#DC2626"/>
+  <text x="80.0" y="594.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">TTFT</text>
+  <text x="132.0" y="595.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="18.0" font-weight="700" fill="#334155" text-anchor="middle">=</text>
+  <rect x="150.0" y="570.0" width="566.0" height="38.0" rx="8.0" fill="#FECACA" stroke="#DC2626" stroke-width="1.60"/>
+  <text x="433.0" y="593.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D" text-anchor="middle">T1 (SLB)  +  T2 (APISIX 插件链)  +  T3 (Tokenizer)  +  T4*</text>
+  <path d="M 158.0 611.0 Q 158.0 616.0 168.0 616.0 L 425.0 616.0 Q 433.0 616.0 433.0 620.0 Q 433.0 616.0 441.0 616.0 L 698.0 616.0 Q 708.0 616.0 708.0 611.0" fill="none" stroke="#DC2626" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="433.0" y="631.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="700" fill="#B91C1C" text-anchor="middle">网关侧 T_GW（本文优化域）</text>
+  <text x="734.0" y="595.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="18.0" font-weight="700" fill="#334155" text-anchor="middle">+</text>
+  <rect x="752.0" y="570.0" width="744.0" height="38.0" rx="8.0" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.40"/>
+  <text x="1124.0" y="593.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.9" font-weight="600" fill="#9F1239" text-anchor="middle">T5 (接入与 Router)  +  T6 (P 队列)  +  T7 (Prefill)  +  T8* (D 分块等待 + RDMA 拉 KV + 合批首步)</text>
+  <path d="M 760.0 611.0 Q 760.0 616.0 770.0 616.0 L 1116.0 616.0 Q 1124.0 616.0 1124.0 620.0 Q 1124.0 616.0 1132.0 616.0 L 1478.0 616.0 Q 1488.0 616.0 1488.0 611.0" fill="none" stroke="#FB7185" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="1124.0" y="630.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.6" font-weight="600" fill="#BE123C" text-anchor="middle">推理侧 T_Infer（*若 Router 直吐 P 首字，T8* 不计入 TTFT，转移至首帧间隔 ITL_1 / Gap）</text>
+  <text x="1514.0" y="595.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="18.0" font-weight="700" fill="#334155" text-anchor="middle">+</text>
+  <rect x="1532.0" y="570.0" width="106.0" height="38.0" rx="8.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.40"/>
+  <text x="1585.0" y="593.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.0" font-weight="700" fill="#075985" text-anchor="middle">T_回传</text>
+  <rect x="44.0" y="648.0" width="72.0" height="34.0" rx="7.0" fill="#0284C7"/>
+  <text x="80.0" y="669.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">ITL_k</text>
+  <text x="132.0" y="671.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="18.0" font-weight="700" fill="#334155" text-anchor="middle">=</text>
+  <rect x="150.0" y="646.0" width="444.0" height="38.0" rx="8.0" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.40"/>
+  <text x="372.0" y="669.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="600" fill="#0369A1" text-anchor="middle">L1 (Decode 步进 / 混批争抢 / 抢占重排)  +  L2 (回传)</text>
+  <text x="612.0" y="671.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="18.0" font-weight="700" fill="#334155" text-anchor="middle">+</text>
+  <rect x="630.0" y="646.0" width="514.0" height="38.0" rx="8.0" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.60"/>
+  <text x="887.0" y="669.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.1" font-weight="700" fill="#0C4A6E" text-anchor="middle">ΔL_GW  =  L_GW^(k) − L_GW^(k−1)  (网关 L3 + L4* 流水线差值)</text>
+  <line x1="1162.0" y1="644.0" x2="1162.0" y2="686.0" stroke="#94A3B8" stroke-width="1.80" stroke-linecap="round"/>
+  <rect x="1180.0" y="646.0" width="458.0" height="38.0" rx="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.60"/>
+  <text x="1409.0" y="670.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.2" font-weight="700" fill="#0F172A" text-anchor="middle">E2E  ≈  TTFT  +  (N − 1) × L_Infer</text>
+</svg>

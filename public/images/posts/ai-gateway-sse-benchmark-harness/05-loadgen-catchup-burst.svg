@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580">
+  <rect width="1240" height="580" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">发压端优化 ②③④：消除 GC 停顿后的“追赶微突发”与多机分片齐射</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="232.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">单分片 600 RPS（每 1.67ms 应发 1 个）：若因 GC 卡顿 80ms，醒来瞬间把 48 个欠账请求同时砸向网关</text>
+  <line x1="66.0" y1="196.0" x2="860.0" y2="196.0" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="870.0" y="201.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">时间轴</text>
+  <line x1="90.0" y1="162.0" x2="90.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="125.0" y1="162.0" x2="125.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="160.0" y1="162.0" x2="160.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="195.0" y1="162.0" x2="195.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <text x="142.0" y="220.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">正常匀速 (每 1.67ms 1个)</text>
+  <rect x="214.0" y="142.0" width="388.0" height="50.0" rx="6.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="408.0" y="172.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="bold" fill="#991B1B" text-anchor="middle">GC 停顿 80ms（未达 100ms 丢弃线，报表仍显示 dropped=0）</text>
+  <rect x="612.0" y="114.0" width="54.0" height="78.0" rx="4.0" fill="#DC2626"/>
+  <line x1="616.0" y1="118.0" x2="616.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="622.0" y1="118.0" x2="622.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="628.0" y1="118.0" x2="628.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="634.0" y1="118.0" x2="634.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="640.0" y1="118.0" x2="640.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="646.0" y1="118.0" x2="646.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="652.0" y1="118.0" x2="652.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="658.0" y1="118.0" x2="658.0" y2="192.0" stroke="#FFFFFF" stroke-width="1.8"/>
+  <text x="639.0" y="106.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">苏醒瞬间：48 个请求微秒级齐射！</text>
+  <text x="639.0" y="220.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">人为把网关排爆（虚高 TTFT P99）</text>
+  <line x1="715.0" y1="162.0" x2="715.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="750.0" y1="162.0" x2="750.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="785.0" y1="162.0" x2="785.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <line x1="820.0" y1="162.0" x2="820.0" y2="192.0" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlu)"/>
+  <rect x="930.0" y="102.0" width="266.0" height="162.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="1063.0" y="152.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="16" font-weight="bold" fill="#991B1B" text-anchor="middle">隐蔽危害</text>
+  <text x="1063.0" y="171.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">常规压测只看 dropped == 0</text>
+  <text x="1063.0" y="189.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#DC2626" text-anchor="middle">完全漏检这波 48 连发洪峰</text>
+  <text x="1063.0" y="207.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">外加 6 台压测机同毫秒起跑</text>
+  <text x="1063.0" y="226.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">→ 流量呈锯齿脉冲波</text>
+  <rect x="24.0" y="304.0" width="1192.0" height="252.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="318.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="338.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="339.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">池化缓冲扫描降 GC + 常驻协程池非阻塞派发 + 多分片相位错开 1/N 周期 + 滑窗突发门禁</text>
+  <rect x="48.0" y="362.0" width="430.0" height="172.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="66.0" y="390.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#14532D" text-anchor="start">收流侧：单连接缓冲收紧 + 扫描层池化</text>
+  <rect x="66.0" y="408.0" width="392.0" height="34.0" rx="17.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="262.0" y="429.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">扫描层：4 KiB 池化 []byte 切帧，堆分配 -62%</text>
+  <rect x="66.0" y="452.0" width="392.0" height="34.0" rx="17.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="262.0" y="473.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8" text-anchor="middle">校验层：逐帧强类型 JSON 核对正文、usage 与 [DONE]</text>
+  <text x="66.0" y="514.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">→ GC CPU 占比压至 0.45%，从源头消除 80ms 停顿</text>
+  <rect x="496.0" y="362.0" width="420.0" height="172.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="514.0" y="390.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#14532D" text-anchor="start">发包侧：多分片交错相位（错开 1/N 周期）</text>
+  <text x="516.0" y="430.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#15803D" text-anchor="start">分片 0</text>
+  <line x1="575.0" y1="425.0" x2="890.0" y2="425.0" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="592.0" y="417.0" width="6.0" height="16.0" rx="2.0" fill="#15803D"/>
+  <rect x="670.0" y="417.0" width="6.0" height="16.0" rx="2.0" fill="#15803D"/>
+  <rect x="748.0" y="417.0" width="6.0" height="16.0" rx="2.0" fill="#15803D"/>
+  <rect x="826.0" y="417.0" width="6.0" height="16.0" rx="2.0" fill="#15803D"/>
+  <text x="516.0" y="458.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8" text-anchor="start">分片 1</text>
+  <line x1="575.0" y1="453.0" x2="890.0" y2="453.0" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="618.0" y="445.0" width="6.0" height="16.0" rx="2.0" fill="#1D4ED8"/>
+  <rect x="696.0" y="445.0" width="6.0" height="16.0" rx="2.0" fill="#1D4ED8"/>
+  <rect x="774.0" y="445.0" width="6.0" height="16.0" rx="2.0" fill="#1D4ED8"/>
+  <rect x="852.0" y="445.0" width="6.0" height="16.0" rx="2.0" fill="#1D4ED8"/>
+  <text x="516.0" y="486.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#B45309" text-anchor="start">分片 2</text>
+  <line x1="575.0" y1="481.0" x2="890.0" y2="481.0" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="644.0" y="473.0" width="6.0" height="16.0" rx="2.0" fill="#B45309"/>
+  <rect x="722.0" y="473.0" width="6.0" height="16.0" rx="2.0" fill="#B45309"/>
+  <rect x="800.0" y="473.0" width="6.0" height="16.0" rx="2.0" fill="#B45309"/>
+  <rect x="878.0" y="473.0" width="6.0" height="16.0" rx="2.0" fill="#B45309"/>
+  <text x="514.0" y="518.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">合成总流：等距均匀到达（8,000 RPS 下 lag P99 = 0.52ms）</text>
+  <rect x="934.0" y="362.0" width="262.0" height="172.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1065.0" y="417.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="16" font-weight="bold" fill="#14532D" text-anchor="middle">跑后双重硬门禁</text>
+  <text x="1065.0" y="436.7" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">① lag_ms_max ≤ 25 ms</text>
+  <text x="1065.0" y="455.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">② 1ms / 10ms 滑窗最大突发</text>
+  <text x="1065.0" y="473.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">符合开环理论分布</text>
+  <text x="1065.0" y="491.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">违背任一条自动判 INVALID</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620">
+  <rect width="1240" height="620" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">发压端优化 ①：请求体模板池化与 64 字节前缀区原地覆写（消除新分配触发的高频 GC）</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="244.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">每次发请求都在堆上新申请并拼接整块 8KB ~ 128KB JSON，发完即成短命垃圾</text>
+  <rect x="46.0" y="114.0" width="98.0" height="28.0" rx="14.0" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="95.0" y="132.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">请求 #1</text>
+  <rect x="156.0" y="108.0" width="594.0" height="42.0" rx="8.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="170.0" y="134.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13.2" font-weight="normal" fill="#0F172A" text-anchor="start">新分配 8KB: {"model":"Qwen3","content":"99:0:1: 你好...(8070B)"}</text>
+  <line x1="756.0" y1="129.0" x2="798.0" y2="129.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="804.0" y="114.0" width="118.0" height="30.0" rx="15.0" fill="#FECACA"/>
+  <text x="863.0" y="133.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">发完变垃圾</text>
+  <rect x="46.0" y="174.0" width="98.0" height="28.0" rx="14.0" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="95.0" y="192.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">请求 #2</text>
+  <rect x="156.0" y="168.0" width="594.0" height="42.0" rx="8.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="170.0" y="194.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13.2" font-weight="normal" fill="#0F172A" text-anchor="start">新分配 8KB: {"model":"Qwen3","content":"99:0:2: 你好...(8070B)"}</text>
+  <line x1="756.0" y1="189.0" x2="798.0" y2="189.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="804.0" y="174.0" width="118.0" height="30.0" rx="15.0" fill="#FECACA"/>
+  <text x="863.0" y="193.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">发完变垃圾</text>
+  <rect x="46.0" y="234.0" width="98.0" height="28.0" rx="14.0" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="95.0" y="252.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">请求 #3000</text>
+  <rect x="156.0" y="228.0" width="594.0" height="42.0" rx="8.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="170.0" y="254.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13.2" font-weight="normal" fill="#0F172A" text-anchor="start">新分配 8KB: {"model":"Qwen3","content":"99:0:3000: 你好...(8070B)"}</text>
+  <line x1="756.0" y1="249.0" x2="798.0" y2="249.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="804.0" y="234.0" width="118.0" height="30.0" rx="15.0" fill="#FECACA"/>
+  <text x="863.0" y="253.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">发完变垃圾</text>
+  <rect x="942.0" y="108.0" width="254.0" height="166.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.0"/>
+  <text x="1069.0" y="159.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="16" font-weight="bold" fill="#991B1B" text-anchor="middle">新分配速率极高</text>
+  <text x="1069.0" y="178.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">发送拼包 + 77万帧解析</text>
+  <text x="1069.0" y="198.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#DC2626" text-anchor="middle">每秒新造 ~1 GB 垃圾</text>
+  <text x="1069.0" y="216.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">几秒撞破一次 Heap Goal</text>
+  <text x="1069.0" y="235.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">→ 高频 GC + 0.93s/s 限流</text>
+  <rect x="24.0" y="318.0" width="1192.0" height="280.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="332.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="352.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="353.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">启动拼好 1 份模板 proto；每次从 sync.Pool 借同一块 p.buf，只原地改写偏移量处的 64 字节前缀区</text>
+  <text x="52.0" y="376.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">字节 0</text>
+  <text x="358.0" y="376.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#14532D" text-anchor="start">↓ promptOffset = 58</text>
+  <text x="648.0" y="376.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">↓ 偏移 122</text>
+  <text x="890.0" y="376.0" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">字节 8191</text>
+  <rect x="48.0" y="386.0" width="310.0" height="86.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="203.0" y="416.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#475569" text-anchor="middle">① 固定 JSON 头部（58 B，永远不动）</text>
+  <text x="203.0" y="434.2" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">{"model":"Qwen3","messages":</text>
+  <text x="203.0" y="451.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">[{"role":"user","content":"</text>
+  <rect x="358.0" y="386.0" width="290.0" height="86.0" rx="8.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+  <text x="503.0" y="416.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#14532D" text-anchor="middle">② 唯一前缀区（预留 64 B 原地覆写）</text>
+  <text x="503.0" y="434.5" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">请求#1 覆写 → "99:0:1:         "</text>
+  <text x="503.0" y="452.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#1D4ED8" text-anchor="middle">请求#2 覆写 → "99:0:2:         "</text>
+  <rect x="648.0" y="386.0" width="310.0" height="86.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="803.0" y="416.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#475569" text-anchor="middle">③ Prompt 正文与 JSON 尾（8070 B，永远不动）</text>
+  <text x="803.0" y="434.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">你好，请详细讲一下分布式系统...</text>
+  <text x="803.0" y="451.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">...（共 8KB）"}]}</text>
+  <rect x="48.0" y="494.0" width="910.0" height="82.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="68.0" y="524.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="normal" fill="#0F172A" text-anchor="start">循环流程：① pool.Get() 取出旧 p.buf  →  ② 先从模板 proto 恢复这 64B 底字（保证总长度恒定 8192B）</text>
+  <text x="68.0" y="554.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#14532D" text-anchor="start">          →  ③ 栈上数组 scratch 拼好前缀 copy 进 [58:122]  →  ④ 发完请求 pool.Put() 归还，下次接着用！</text>
+  <rect x="976.0" y="386.0" width="220.0" height="190.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1086.0" y="433.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="normal" fill="#475569" text-anchor="middle">堆内存新分配</text>
+  <text x="1086.0" y="461.2" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="22" font-weight="bold" fill="#14532D" text-anchor="middle">0 B / 请求</text>
+  <text x="1086.0" y="482.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">缓冲区在池内循环</text>
+  <text x="1086.0" y="500.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">不跨过 GC 触发水位</text>
+  <text x="1086.0" y="520.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#15803D" text-anchor="middle">7.15 GiB → ~300 MiB</text>
+  <text x="1086.0" y="539.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="middle">CFS 限流 = 0</text>
+</svg>
