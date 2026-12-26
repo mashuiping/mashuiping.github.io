@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600">
+  <rect width="1240" height="600" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">分词服务重构：修复实例主键词表错位 &amp; Go GC 雪崩 vs Rust 无锁零解压服务</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="232.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">网关传内部实例主键 inst--xxx 致 100% 词表未命中；修好匹配后 Go 版单次造 40 万小对象，31 RPS 即 GC 雪崩</text>
+  <rect x="48.0" y="114.0" width="240.0" height="96.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="168.0" y="149.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">APISIX 插件取错字段</text>
+  <text x="168.0" y="167.9" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">传 model_id = "inst--9f8a"</text>
+  <text x="168.0" y="185.4" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">而非 Qwen3-235B-A22B</text>
+  <line x1="292.0" y1="162.0" x2="336.0" y2="162.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="342.0" y="114.0" width="260.0" height="96.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="472.0" y="149.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">旧 Go 分词服务</text>
+  <text x="472.0" y="167.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">查找 inst--9f8a 100% 失败 → 静默回退</text>
+  <text x="472.0" y="185.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">修好后：HTTP→gRPC 双跳序列化</text>
+  <line x1="606.0" y1="162.0" x2="650.0" y2="162.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="656.0" y="108.0" width="300.0" height="108.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="806.0" y="140.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">Go 移植 BPE + 全像素 image.Decode</text>
+  <text x="806.0" y="158.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">8KB 文本单次分配 27~41 MB (38~58万对象)</text>
+  <text x="806.0" y="176.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#DC2626" text-anchor="middle">76.5% CPU 花在 gcDrain + mallocgc!</text>
+  <text x="806.0" y="194.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="bold" fill="#991B1B" text-anchor="middle">128KB O(L²) 10 RPS 即连续 OOMKilled</text>
+  <rect x="976.0" y="108.0" width="220.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.0"/>
+  <text x="1086.0" y="147.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="middle">单请求核耗</text>
+  <text x="1086.0" y="174.4" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="22" font-weight="bold" fill="#DC2626" text-anchor="middle">~120 ms/req</text>
+  <text x="1086.0" y="195.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">31 RPS 顶满 4.0C</text>
+  <text x="1086.0" y="213.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">触发 GC Mark Assist</text>
+  <text x="1086.0" y="231.6" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">35 RPS TTFT 跳至 5.2s</text>
+  <text x="52.0" y="258.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#991B1B" text-anchor="start">注：Mark Assist 指后台 GC 回收赶不上分配速度时，Go 强行拦下正在处理请求的业务协程去帮忙扫垃圾，造成秒级排队。</text>
+  <rect x="24.0" y="306.0" width="1192.0" height="270.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="320.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="340.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="341.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">Rust 独立服务：接口零改动解耦查找/回传 ID + ArcSwap 无锁仅计数 BPE + 只读图片头几十字节取宽高</text>
+  <rect x="48.0" y="370.0" width="240.0" height="114.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="168.0" y="406.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="middle">APISIX 网关零代码改动</text>
+  <text x="168.0" y="424.5" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">照常传 "inst--9f8a"</text>
+  <text x="168.0" y="442.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">cosocket 异步长连接池</text>
+  <text x="168.0" y="459.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">等待期间 yield 不卡其他流</text>
+  <line x1="292.0" y1="427.0" x2="336.0" y2="427.0" stroke="#15803D" stroke-width="2" marker-end="url(#arrGrn)"/>
+  <rect x="342.0" y="370.0" width="286.0" height="114.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="485.0" y="406.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="middle">① 查找 ID 与回传 ID 解耦</text>
+  <text x="485.0" y="424.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">规范名 → 别名表 → 实例主键映射</text>
+  <text x="485.0" y="441.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">命中 qwen3-235b 原生词表计算</text>
+  <text x="485.0" y="459.2" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">响应原样填回 "inst--9f8a"</text>
+  <line x1="632.0" y1="427.0" x2="672.0" y2="427.0" stroke="#15803D" stroke-width="2" marker-end="url(#arrGrn)"/>
+  <rect x="678.0" y="364.0" width="280.0" height="126.0" rx="10.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.0"/>
+  <text x="818.0" y="397.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="middle">② 零 GC 文本 + 零解压图像</text>
+  <text x="818.0" y="415.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">文本：ArcSwap 无锁共享词表</text>
+  <text x="818.0" y="433.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">FastBpe 只算数量，不建偏移矩阵</text>
+  <text x="818.0" y="450.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="middle">图像：imagesize 只读 PNG/JPEG 头</text>
+  <text x="818.0" y="467.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">取 (宽, 高) 套官方公式，0 像素解压</text>
+  <rect x="976.0" y="364.0" width="220.0" height="186.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1086.0" y="420.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="middle">单请求核耗骤降 98×</text>
+  <text x="1086.0" y="447.4" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="22" font-weight="bold" fill="#14532D" text-anchor="middle">1.22 ms/req</text>
+  <text x="1086.0" y="468.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#15803D" text-anchor="middle">250 RPS 仅占 0.31C</text>
+  <text x="1086.0" y="487.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">全程内存恒定 107 MB</text>
+  <text x="1086.0" y="504.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">对比零计算空桩：0 折损</text>
+  <text x="52.0" y="548.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="normal" fill="#14532D" text-anchor="start">架构取舍：采用独立进程而非 LuaJIT FFI 内嵌——128KB 长文 BPE 仍需数毫秒同步计算，嵌进单线程 Worker 会阻塞同核数百条流，且多进程重复占数 GB 词表内存。</text>
+</svg>
