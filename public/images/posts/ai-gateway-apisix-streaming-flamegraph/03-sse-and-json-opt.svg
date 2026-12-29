@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="636" viewBox="0 0 1240 636">
+  <rect width="1240" height="636" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <text x="28.0" y="36.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="21" font-weight="bold" fill="#0F172A" text-anchor="start">APISIX 数据面优化细节：SSE 去二次重拆与 PCRE 正则 + 跳过 99% 中间帧 JSON 解码</text>
+  <rect x="24.0" y="54.0" width="1192.0" height="232.0" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="42.0" y="68.0" width="136.0" height="30.0" rx="15.0" fill="#DC2626"/>
+  <text x="110.0" y="88.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 A｜优化前</text>
+  <text x="192.0" y="89.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#991B1B" text-anchor="start">每条流 256 个数据块，每块都在单线程里做“拆完拼回再两次 PCRE 正则 + NYI 回退 + 256 次全量解 JSON”</text>
+  <rect x="46.0" y="114.0" width="185.0" height="112.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="138.5" y="158.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">① new_decoder 找边界</text>
+  <text x="138.5" y="175.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">已找到 \n\n 切出单帧</text>
+  <text x="138.5" y="192.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">返回前却 table.concat 拼回!</text>
+  <line x1="234.0" y1="170.0" x2="243.0" y2="170.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="246.0" y="114.0" width="200.0" height="112.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="346.0" y="158.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">② 跨 FFI 调两次 PCRE</text>
+  <text x="346.0" y="175.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">ngx.re.split("\n\n")</text>
+  <text x="346.0" y="192.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">再 ngx.re.split("\n")</text>
+  <line x1="449.0" y1="170.0" x2="459.0" y2="170.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="462.0" y="114.0" width="200.0" height="112.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="562.0" y="158.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">③ 踩中 LuaJIT NYI</text>
+  <text x="562.0" y="175.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">line:match("^([^:]+)..")</text>
+  <text x="562.0" y="192.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">打断机器码，退回解释器!</text>
+  <line x1="665.0" y1="170.0" x2="675.0" y2="170.0" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="678.0" y="114.0" width="250.0" height="112.0" rx="10.0" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="803.0" y="158.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">④ 256 帧 100% cjson.decode</text>
+  <text x="803.0" y="175.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">中间 254 帧解出多层嵌套 Lua 表</text>
+  <text x="803.0" y="192.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="middle">网关根本不用，下一微秒变垃圾!</text>
+  <rect x="948.0" y="114.0" width="248.0" height="148.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="1072.0" y="156.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="middle">单线程放大效应</text>
+  <text x="1072.0" y="175.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">1 条流 × 256 次</text>
+  <text x="1072.0" y="195.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.5" font-weight="bold" fill="#DC2626" text-anchor="middle">250 RPS = 每秒 6.4 万次!</text>
+  <text x="1072.0" y="213.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">大量短命表拖慢 GC</text>
+  <text x="1072.0" y="231.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">阻塞同 Worker 350 条流</text>
+  <text x="52.0" y="258.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="normal" fill="#991B1B" text-anchor="start">排障插曲：按需解码补丁前 3 版未生效，靠差分图未变蓝发现该定制分支路由挂在 ctx.matched_route 而非 ctx.route，兜底分支一直回退全量解码。</text>
+  <rect x="24.0" y="306.0" width="1192.0" height="306.0" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="42.0" y="320.0" width="136.0" height="30.0" rx="15.0" fill="#15803D"/>
+  <text x="110.0" y="340.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">图 B｜优化后</text>
+  <text x="192.0" y="341.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="start">单帧直调 + string.find 纯字节机器码（0 PCRE / 0 NYI）+ 仅首尾 2 帧解 JSON、中间 254 帧直接透传</text>
+  <rect x="48.0" y="372.0" width="270.0" height="124.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="183.0" y="413.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#14532D" text-anchor="middle">① sse.lua 单帧直调 + 纯字节扫描</text>
+  <text x="183.0" y="430.8" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="12.8" font-weight="normal" fill="#0F172A" text-anchor="middle">找准 \n\n 后直调 decode_frame()</text>
+  <text x="183.0" y="448.3" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">line:find(":", 1, true) + sub</text>
+  <text x="183.0" y="465.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="bold" fill="#15803D" text-anchor="middle">100% JIT 机器码｜0 PCRE｜0 NYI</text>
+  <line x1="322.0" y1="434.0" x2="362.0" y2="434.0" stroke="#15803D" stroke-width="2" marker-end="url(#arrGrn)"/>
+  <rect x="368.0" y="358.0" width="558.0" height="198.0" rx="10.0" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="386.0" y="384.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#14532D" text-anchor="start">② openai-base.lua 按需分流（未开响应内容审查时，string.find 极速判定）：</text>
+  <rect x="386.0" y="398.0" width="520.0" height="36.0" rx="18.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="646.0" y="420.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8" text-anchor="middle">第 1 个有效帧（0.4%）：执行 cjson.decode → 完成首字 TTFT 打点</text>
+  <rect x="386.0" y="444.0" width="520.0" height="54.0" rx="10.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <text x="646.0" y="467.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">第 2 ~ 255 普通文本帧（占 99.2%）：不含 usage / error 且 finish_reason 为 null</text>
+  <text x="646.0" y="488.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">→ 直接 goto CONTINUE 跳过 cjson.decode，零建表直刷下游！</text>
+  <rect x="386.0" y="508.0" width="520.0" height="36.0" rx="18.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="646.0" y="530.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8" text-anchor="middle">第 256 收尾帧（0.4%）：执行 cjson.decode → 提 usage 合并 Pipeline 结算 Redis</text>
+  <rect x="946.0" y="358.0" width="250.0" height="198.0" rx="10.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.0"/>
+  <text x="1071.0" y="417.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="15.5" font-weight="bold" fill="#14532D" text-anchor="middle">实测关键收益</text>
+  <text x="1071.0" y="436.1" font-family="SF Mono, Menlo, Monaco, Consolas, PingFang SC, monospace" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">SSE: lj_tab_new -39%</text>
+  <text x="1071.0" y="454.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#15803D" text-anchor="middle">SSE 核耗 -6.2% (@180)</text>
+  <text x="1071.0" y="472.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">cjson 采样 1257 → 37 (-97%)</text>
+  <text x="1071.0" y="490.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#15803D" text-anchor="middle">@250 A/B 交替 0/3 → 3/3</text>
+  <text x="1071.0" y="509.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.5" font-weight="bold" fill="#14532D" text-anchor="middle">Gap P99 -66.2ms (-38.1%)</text>
+  <text x="52.0" y="588.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.8" font-weight="normal" fill="#14532D" text-anchor="start">配套框架减负：plugin.lua 全局规则请求级缓存 + body_filter 空链短路（省去每帧重复遍历）；phase_latency 帧内即借即还 tablepool。</text>
+</svg>

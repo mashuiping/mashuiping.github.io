@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="726" viewBox="0 0 1640 726">
+  <defs>
+<filter id="cardShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="heroShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.0" flood-color="#DC2626" flood-opacity="0.08"/>
+    </filter>
+    <pattern id="offCpuHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#F1F5F9"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#CBD5E1" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="blockHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#FEF3C7"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE68A" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1640" height="726" fill="#FFFFFF"/>
+  <rect x="410.0" y="12.0" width="820.0" height="34.0" rx="8.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="432.0" y="20.0" width="20.0" height="18.0" rx="4.0" fill="#2563EB"/>
+  <text x="460.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#1E3A8A" text-anchor="start">On-CPU 执行 (火焰图可见)</text>
+  <rect x="686.0" y="20.0" width="20.0" height="18.0" rx="4.0" fill="url(#offCpuHatch)" stroke="#0D9488" stroke-width="1.40" stroke-dasharray="4,2"/>
+  <text x="714.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#0F766E" text-anchor="start">Off-CPU 挂起 (火焰图 0%)</text>
+  <rect x="942.0" y="20.0" width="20.0" height="18.0" rx="4.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.60"/>
+  <text x="970.0" y="33.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#991B1B" text-anchor="start">同步阻塞 / CFS 冻结 (队头阻塞)</text>
+  <rect x="24.0" y="60.0" width="556.0" height="434.0" rx="12.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.50"/>
+  <path d="M 24.0 94.0 L 24.0 72.0 Q 24.0 60.0 36.0 60.0 L 568.0 60.0 Q 580.0 60.0 580.0 72.0 L 580.0 94.0 Z" fill="#EFF6FF"/>
+  <line x1="24.0" y1="94.0" x2="580.0" y2="94.0" stroke="#BFDBFE" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="38.0" y="66.0" width="24.0" height="22.0" rx="6.0" fill="#1D4ED8"/>
+  <text x="50.0" y="81.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="70.0" y="82.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#1E3A8A" text-anchor="start">APISIX 单线程 Worker 事件循环模型</text>
+  <rect x="38.0" y="106.0" width="528.0" height="374.0" rx="10.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.70" filter="url(#cardShadow)"/>
+  <path d="M 38.0 138.0 L 38.0 116.0 Q 38.0 106.0 48.0 106.0 L 556.0 106.0 Q 566.0 106.0 566.0 116.0 L 566.0 138.0 Z" fill="#DBEAFE"/>
+  <line x1="38.0" y1="138.0" x2="566.0" y2="138.0" stroke="#93C5FD" stroke-width="1.20" stroke-linecap="round"/>
+  <text x="54.0" y="126.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.6" font-weight="700" fill="#1E3A8A" text-anchor="start">APISIX 容器（cgroup 硬限 4C · 1 核 : 1 Worker）</text>
+  <rect x="52.0" y="152.0" width="118.0" height="38.0" rx="6.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.40"/>
+  <text x="111.0" y="175.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="middle">Master 进程</text>
+  <line x1="66.0" y1="190.0" x2="66.0" y2="396.0" stroke="#64748B" stroke-width="1.60" stroke-linecap="round"/>
+  <line x1="66.0" y1="226.0" x2="82.0" y2="226.0" stroke="#64748B" stroke-width="1.60" stroke-linecap="round"/>
+  <rect x="82.0" y="210.0" width="100.0" height="32.0" rx="6.0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.90"/>
+  <text x="132.0" y="230.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.6" font-weight="700" fill="#1E3A8A" text-anchor="middle">Worker #1 ★</text>
+  <line x1="184.0" y1="226.0" x2="201.2" y2="226.0" stroke="#1D4ED8" stroke-width="2.00" stroke-linecap="round"/>
+  <polygon points="206.00,226.00 199.40,228.40 199.40,223.60" fill="#1D4ED8"/>
+  <line x1="66.0" y1="282.0" x2="82.0" y2="282.0" stroke="#64748B" stroke-width="1.60" stroke-linecap="round"/>
+  <rect x="82.0" y="267.0" width="100.0" height="30.0" rx="6.0" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.20"/>
+  <text x="132.0" y="286.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.4" font-weight="600" fill="#475569" text-anchor="middle">Worker #2</text>
+  <line x1="66.0" y1="338.0" x2="82.0" y2="338.0" stroke="#64748B" stroke-width="1.60" stroke-linecap="round"/>
+  <rect x="82.0" y="323.0" width="100.0" height="30.0" rx="6.0" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.20"/>
+  <text x="132.0" y="342.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.4" font-weight="600" fill="#475569" text-anchor="middle">Worker #3</text>
+  <line x1="66.0" y1="394.0" x2="82.0" y2="394.0" stroke="#64748B" stroke-width="1.60" stroke-linecap="round"/>
+  <rect x="82.0" y="379.0" width="100.0" height="30.0" rx="6.0" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.20"/>
+  <text x="132.0" y="398.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.4" font-weight="600" fill="#475569" text-anchor="middle">Worker #4</text>
+  <rect x="52.0" y="424.0" width="130.0" height="42.0" rx="6.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.20"/>
+  <text x="117.0" y="443.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="700" fill="#166534" text-anchor="middle">w = 4 零限流</text>
+  <text x="117.0" y="459.7" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.2" font-weight="500" fill="#15803D" text-anchor="middle">无跨核 CFS 争抢</text>
+  <rect x="208.0" y="152.0" width="344.0" height="314.0" rx="8.0" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.60"/>
+  <path d="M 208.0 182.0 L 208.0 160.0 Q 208.0 152.0 216.0 152.0 L 544.0 152.0 Q 552.0 152.0 552.0 160.0 L 552.0 182.0 Z" fill="#EFF6FF"/>
+  <line x1="208.0" y1="182.0" x2="552.0" y2="182.0" stroke="#BFDBFE" stroke-width="1.20" stroke-linecap="round"/>
+  <text x="380.0" y="171.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#1D4ED8" text-anchor="middle">单 Worker = 1 OS 线程（严格单线程）</text>
+  <rect x="222.0" y="194.0" width="316.0" height="54.0" rx="6.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.30"/>
+  <text x="380.0" y="217.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A" text-anchor="middle">epoll 事件循环 · 非阻塞 cosocket 池</text>
+  <text x="380.0" y="237.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#1E40AF" text-anchor="middle">Tokenizer / Redis / 上游 SSE 遇 I/O 主动 yield</text>
+  <rect x="222.0" y="260.0" width="316.0" height="54.0" rx="6.0" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.30"/>
+  <text x="380.0" y="283.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#312E81" text-anchor="middle">独立 LuaJIT 虚拟机 · JIT / 解释器 / GC 堆</text>
+  <text x="380.0" y="303.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#3730A3" text-anchor="middle">PCRE / cjson / 增量 GC 同步占核，无法让出</text>
+  <rect x="222.0" y="326.0" width="316.0" height="80.0" rx="6.0" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.40"/>
+  <text x="380.0" y="348.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.6" font-weight="700" fill="#0F766E" text-anchor="middle">~350 个并发流协程（协作式非抢占）</text>
+  <rect x="232.0" y="362.0" width="70.0" height="28.0" rx="5.0" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.30"/>
+  <text x="267.0" y="379.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E" text-anchor="middle">C1 分词</text>
+  <rect x="308.0" y="362.0" width="72.0" height="28.0" rx="5.0" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.30"/>
+  <text x="344.0" y="379.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0369A1" text-anchor="middle">C2 帧#41</text>
+  <rect x="386.0" y="362.0" width="76.0" height="28.0" rx="5.0" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.30"/>
+  <text x="424.0" y="379.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0369A1" text-anchor="middle">C3 帧#108</text>
+  <rect x="468.0" y="362.0" width="60.0" height="28.0" rx="5.0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.30"/>
+  <text x="498.0" y="379.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.6" font-weight="700" fill="#475569" text-anchor="middle">..C350</text>
+  <rect x="222.0" y="418.0" width="316.0" height="36.0" rx="6.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.20"/>
+  <text x="380.0" y="439.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#92400E" text-anchor="middle">任意时刻仅 1 协程 On-CPU，其余靠 yield 轮转 →</text>
+  <rect x="596.0" y="60.0" width="1020.0" height="434.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.50"/>
+  <path d="M 596.0 94.0 L 596.0 72.0 Q 596.0 60.0 608.0 60.0 L 1604.0 60.0 Q 1616.0 60.0 1616.0 72.0 L 1616.0 94.0 Z" fill="#F1F5F9"/>
+  <line x1="596.0" y1="94.0" x2="1616.0" y2="94.0" stroke="#CBD5E1" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="610.0" y="66.0" width="24.0" height="22.0" rx="6.0" fill="#0F172A"/>
+  <text x="622.0" y="81.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="642.0" y="82.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#0F172A" text-anchor="start">Worker 单线程时间轴：非阻塞 I/O vs 同步计算 / CFS 冻结</text>
+  <text x="1598.0" y="81.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">时间 t ──▶</text>
+  <rect x="612.0" y="104.0" width="988.0" height="184.0" rx="10.0" fill="#FAFFFE" stroke="#0D9488" stroke-width="1.50"/>
+  <path d="M 612.0 134.0 L 612.0 114.0 Q 612.0 104.0 622.0 104.0 L 1590.0 104.0 Q 1600.0 104.0 1600.0 114.0 L 1600.0 134.0 Z" fill="#CCFBF1"/>
+  <line x1="612.0" y1="134.0" x2="1600.0" y2="134.0" stroke="#99F6E4" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="624.0" y="109.0" width="142.0" height="20.0" rx="5.0" fill="#0F766E"/>
+  <text x="695.0" y="123.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">① 非阻塞网络 I/O</text>
+  <text x="778.0" y="123.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="700" fill="#115E59" text-anchor="start">cosocket 外部调用 → 主动 yield 让出线程</text>
+  <rect x="1414.0" y="109.0" width="174.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.30"/>
+  <text x="1501.0" y="122.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E" text-anchor="middle">火焰图隐形 → 靠 L1 捕获</text>
+  <text x="722.0" y="166.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">协程 C1</text>
+  <text x="722.0" y="214.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">协程 C2..350</text>
+  <text x="722.0" y="262.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">下游流式体感</text>
+  <rect x="736.0" y="146.0" width="114.0" height="32.0" rx="5.0" fill="#2563EB"/>
+  <text x="793.0" y="166.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">发起请求</text>
+  <rect x="858.0" y="146.0" width="566.0" height="32.0" rx="5.0" fill="url(#offCpuHatch)" stroke="#0D9488" stroke-width="1.60" stroke-dasharray="6,3"/>
+  <rect x="990.0" y="151.0" width="302.0" height="22.0" rx="4.0" fill="#FFFFFF" opacity="0.92"/>
+  <text x="1141.0" y="166.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#0F766E" text-anchor="middle">Off-CPU 挂起等待 (0% CPU)</text>
+  <rect x="1432.0" y="146.0" width="150.0" height="32.0" rx="5.0" fill="#2563EB"/>
+  <text x="1507.0" y="166.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">epoll 唤醒续跑</text>
+  <line x1="854.0" y1="178.0" x2="854.0" y2="189.8" stroke="#0D9488" stroke-width="1.70" stroke-linecap="round"/>
+  <polygon points="854.00,194.00 851.75,188.20 856.25,188.20" fill="#0D9488"/>
+  <line x1="1428.0" y1="194.0" x2="1428.0" y2="182.2" stroke="#0D9488" stroke-width="1.70" stroke-linecap="round"/>
+  <polygon points="1428.00,178.00 1430.25,183.80 1425.75,183.80" fill="#0D9488"/>
+  <rect x="736.0" y="194.0" width="114.0" height="32.0" rx="5.0" fill="#E2E8F0"/>
+  <text x="793.0" y="214.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="600" fill="#64748B" text-anchor="middle">就绪队列</text>
+  <rect x="858.0" y="194.0" width="136.0" height="32.0" rx="5.0" fill="#0284C7"/>
+  <text x="926.0" y="214.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">C2 流式刷盘</text>
+  <rect x="1002.0" y="194.0" width="136.0" height="32.0" rx="5.0" fill="#0284C7"/>
+  <text x="1070.0" y="214.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">C3 流式刷盘</text>
+  <rect x="1146.0" y="194.0" width="278.0" height="32.0" rx="5.0" fill="#0369A1"/>
+  <text x="1285.0" y="214.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">C4..C350 连续吐字</text>
+  <rect x="1432.0" y="194.0" width="150.0" height="32.0" rx="5.0" fill="#E2E8F0"/>
+  <text x="1507.0" y="214.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.0" font-weight="600" fill="#64748B" text-anchor="middle">下一轮调度</text>
+  <rect x="736.0" y="242.0" width="846.0" height="32.0" rx="6.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.30"/>
+  <text x="1159.0" y="262.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#166534" text-anchor="middle">✓ 事件循环零停顿轮转 · 在途流平滑吐字 (Gap P99 ~ 33ms)</text>
+  <rect x="612.0" y="298.0" width="988.0" height="184.0" rx="10.0" fill="#FFFBFB" stroke="#DC2626" stroke-width="1.60"/>
+  <path d="M 612.0 328.0 L 612.0 308.0 Q 612.0 298.0 622.0 298.0 L 1590.0 298.0 Q 1600.0 298.0 1600.0 308.0 L 1600.0 328.0 Z" fill="#FEE2E2"/>
+  <line x1="612.0" y1="328.0" x2="1600.0" y2="328.0" stroke="#FCA5A5" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="624.0" y="303.0" width="158.0" height="20.0" rx="5.0" fill="#DC2626"/>
+  <text x="703.0" y="317.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">② 同步计算 / CFS 冻结</text>
+  <text x="794.0" y="317.4" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.2" font-weight="700" fill="#991B1B" text-anchor="start">纯 CPU 计算或配额耗尽 → 无法 yield</text>
+  <rect x="1402.0" y="303.0" width="186.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.30"/>
+  <text x="1495.0" y="316.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#B91C1C" text-anchor="middle">全流卡顿 → L1/L2/L3 定位</text>
+  <text x="722.0" y="360.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">C1 / 容器</text>
+  <text x="722.0" y="408.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">协程 C2..350</text>
+  <text x="722.0" y="456.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#0F172A" text-anchor="end">下游流式体感</text>
+  <rect x="736.0" y="340.0" width="688.0" height="32.0" rx="5.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.80"/>
+  <text x="1080.0" y="360.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#991B1B" text-anchor="middle">同步计算 (PCRE / cjson / GC) 或容器 CFS 周期冻结</text>
+  <rect x="1432.0" y="340.0" width="150.0" height="32.0" rx="5.0" fill="#2563EB"/>
+  <text x="1507.0" y="360.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">恢复事件循环</text>
+  <rect x="736.0" y="388.0" width="688.0" height="32.0" rx="5.0" fill="url(#blockHatch)" stroke="#D97706" stroke-width="1.50" stroke-dasharray="5,3"/>
+  <rect x="888.0" y="393.0" width="384.0" height="22.0" rx="4.0" fill="#FFFBEB" opacity="0.92"/>
+  <text x="1080.0" y="408.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#92400E" text-anchor="middle">⏸ ~350 条在途流全部队头阻塞</text>
+  <rect x="1432.0" y="388.0" width="150.0" height="32.0" rx="5.0" fill="#0284C7"/>
+  <text x="1507.0" y="408.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">积压突发刷出</text>
+  <rect x="736.0" y="436.0" width="688.0" height="32.0" rx="6.0" fill="#DC2626"/>
+  <text x="1080.0" y="456.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗ 吐字停顿断流 (Gap P99 &gt; 120ms 红线)</text>
+  <rect x="1432.0" y="436.0" width="150.0" height="32.0" rx="5.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.30"/>
+  <text x="1507.0" y="456.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#991B1B" text-anchor="middle">多帧粘连涌出</text>
+  <rect x="24.0" y="508.0" width="1592.0" height="204.0" rx="12.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.50"/>
+  <path d="M 24.0 544.0 L 24.0 520.0 Q 24.0 508.0 36.0 508.0 L 1604.0 508.0 Q 1616.0 508.0 1616.0 520.0 L 1616.0 544.0 Z" fill="#EFF6FF"/>
+  <line x1="24.0" y1="544.0" x2="1616.0" y2="544.0" stroke="#BFDBFE" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="38.0" y="515.0" width="24.0" height="22.0" rx="6.0" fill="#1D4ED8"/>
+  <text x="50.0" y="530.2" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="70.0" y="531.1" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="14.2" font-weight="700" fill="#1E3A8A" text-anchor="start">三层互补 Profiling 矩阵</text>
+  <rect x="1136.0" y="514.0" width="462.0" height="24.0" rx="12.0" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.30"/>
+  <text x="1367.0" y="530.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">容量轮默认关闭 (0% 扰动) · 诊断轮 @120 RPS 按需挂载</text>
+  <rect x="40.0" y="556.0" width="508.0" height="144.0" rx="10.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.60" filter="url(#cardShadow)"/>
+  <path d="M 40.0 590.0 L 40.0 566.0 Q 40.0 556.0 50.0 556.0 L 538.0 556.0 Q 548.0 556.0 548.0 566.0 L 548.0 590.0 Z" fill="#CCFBF1"/>
+  <line x1="40.0" y1="590.0" x2="548.0" y2="590.0" stroke="#99F6E4" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="52.0" y="562.0" width="38.0" height="22.0" rx="6.0" fill="#0F766E"/>
+  <text x="71.0" y="577.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">L1</text>
+  <text x="98.0" y="578.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#115E59" text-anchor="start">墙钟与容器调度层</text>
+  <rect x="404.0" y="563.0" width="132.0" height="20.0" rx="10.0" fill="#0D9488"/>
+  <text x="470.0" y="576.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Off-CPU &amp; 限流</text>
+  <rect x="54.0" y="602.0" width="48.0" height="20.0" rx="5.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.30"/>
+  <text x="78.0" y="615.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">手段</text>
+  <text x="112.0" y="616.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#1E293B" text-anchor="start">阶段耗时埋点 · Redis 统计 · cgroup 节流计数</text>
+  <rect x="54.0" y="634.0" width="48.0" height="20.0" rx="5.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.30"/>
+  <text x="78.0" y="647.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">目标</text>
+  <text x="112.0" y="648.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#115E59" text-anchor="start">外部 I/O 等待 · 协程排队 · CFS 周期冻结</text>
+  <rect x="54.0" y="666.0" width="48.0" height="20.0" rx="5.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.30"/>
+  <text x="78.0" y="679.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">开销</text>
+  <text x="112.0" y="680.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="500" fill="#475569" text-anchor="start">窗口起止快照，0% CPU 采样扰动</text>
+  <rect x="566.0" y="556.0" width="508.0" height="144.0" rx="10.0" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.60" filter="url(#cardShadow)"/>
+  <path d="M 566.0 590.0 L 566.0 566.0 Q 566.0 556.0 576.0 556.0 L 1064.0 556.0 Q 1074.0 556.0 1074.0 566.0 L 1074.0 590.0 Z" fill="#E0E7FF"/>
+  <line x1="566.0" y1="590.0" x2="1074.0" y2="590.0" stroke="#C7D2FE" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="578.0" y="562.0" width="38.0" height="22.0" rx="6.0" fill="#4338CA"/>
+  <text x="597.0" y="577.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">L2</text>
+  <text x="624.0" y="578.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#312E81" text-anchor="start">LuaJIT 虚拟机层</text>
+  <rect x="930.0" y="563.0" width="132.0" height="20.0" rx="10.0" fill="#4F46E5"/>
+  <text x="996.0" y="576.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Lua &amp; JIT</text>
+  <rect x="580.0" y="602.0" width="48.0" height="20.0" rx="5.0" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.30"/>
+  <text x="604.0" y="615.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA" text-anchor="middle">手段</text>
+  <text x="638.0" y="616.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#1E293B" text-anchor="start">Control API 按需触发 jit.p 栈采样 · jit.v · GC</text>
+  <rect x="580.0" y="634.0" width="48.0" height="20.0" rx="5.0" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.30"/>
+  <text x="604.0" y="647.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA" text-anchor="middle">目标</text>
+  <text x="638.0" y="648.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#312E81" text-anchor="start">Lua 行级热点 · 解释退化与 NYI Trace Abort</text>
+  <rect x="580.0" y="666.0" width="48.0" height="20.0" rx="5.0" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.30"/>
+  <text x="604.0" y="679.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA" text-anchor="middle">开销</text>
+  <text x="638.0" y="680.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="500" fill="#475569" text-anchor="start">常态 0% · 采样轮稳态开销 &lt; 1%</text>
+  <rect x="1092.0" y="556.0" width="508.0" height="144.0" rx="10.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.60" filter="url(#cardShadow)"/>
+  <path d="M 1092.0 590.0 L 1092.0 566.0 Q 1092.0 556.0 1102.0 556.0 L 1590.0 556.0 Q 1600.0 556.0 1600.0 566.0 L 1600.0 590.0 Z" fill="#FEE2E2"/>
+  <line x1="1092.0" y1="590.0" x2="1600.0" y2="590.0" stroke="#FCA5A5" stroke-width="1.20" stroke-linecap="round"/>
+  <rect x="1104.0" y="562.0" width="38.0" height="22.0" rx="6.0" fill="#B91C1C"/>
+  <text x="1123.0" y="577.5" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">L3</text>
+  <text x="1150.0" y="578.0" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="13.8" font-weight="700" fill="#7F1D1D" text-anchor="start">宿主机内核与原生层</text>
+  <rect x="1456.0" y="563.0" width="132.0" height="20.0" rx="10.0" fill="#DC2626"/>
+  <text x="1522.0" y="576.9" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">C 库 &amp; 内核</text>
+  <rect x="1106.0" y="602.0" width="48.0" height="20.0" rx="5.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.30"/>
+  <text x="1130.0" y="615.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">手段</text>
+  <text x="1164.0" y="616.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#1E293B" text-anchor="start">同节点独立 hostPID 特权容器 perf 采样</text>
+  <rect x="1106.0" y="634.0" width="48.0" height="20.0" rx="5.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.30"/>
+  <text x="1130.0" y="647.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">目标</text>
+  <text x="1164.0" y="648.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#7F1D1D" text-anchor="start">pcre / cjson · LuaJIT 内存分配器 · softirq</text>
+  <rect x="1106.0" y="666.0" width="48.0" height="20.0" rx="5.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.30"/>
+  <text x="1130.0" y="679.8" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">开销</text>
+  <text x="1164.0" y="680.3" font-family="PingFang SC, Hiragino Sans GB, Heiti SC, Arial Unicode MS, -apple-system, sans-serif" font-size="12.0" font-weight="500" fill="#475569" text-anchor="start">独立 cgroup 隔离，零抢占网关配额</text>
+</svg>
